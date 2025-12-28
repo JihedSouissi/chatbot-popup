@@ -1,0 +1,121 @@
+/* Chat popup styles */
+.chat-popup {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 300px;
+  height: 520px;
+  background: #6fb54a;
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(2,6,23,0.12);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+.chat-header {
+  background: #6fb54a;
+  color: white;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.chat-header .left {
+  display: flex;
+  align-items: center;
+}
+.chat-header .logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  margin-right: 12px;
+  background: transparent;
+  padding: 4px;
+}
+.title-area .title { font-weight: 700; font-size: 16px; }
+.title-area .status { font-size: 11px; opacity: 0.95; display:flex; align-items:center }
+.title-area .dot { width:7px; height:7px; border-radius:50%; background:#052e09; margin-right:6px }
+.min-btn { background: rgba(255,255,255,0.15); color:white; border: none; font-size: 18px; width:34px; height:34px; border-radius:50%; cursor:pointer }
+
+.chat-body {
+  padding: 12px;
+  overflow-y: auto;
+  flex: 1;
+  background: linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(249,250,251,1) 100%);
+}
+
+.message { display:flex; gap:8px; margin-bottom: 18px; align-items:flex-end }
+.message.bot { flex-direction: row }
+.message.user { flex-direction: row-reverse }
+.avatar-wrap { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#6fb54a; padding:4px; }
+.avatar-wrap img { width:20px; height:20px; display:block; }
+.bubble-wrap { max-width: 75%; display:flex; flex-direction:column; align-items:flex-start }
+.message.user .bubble-wrap { align-items:flex-end }
+.bubble {
+  padding: 10px 12px;
+  border-radius: 12px;
+  white-space: pre-wrap;
+  line-height:1.35;
+  position: relative;
+  font-size: 14px;
+}
+.message.bot .bubble { background: #6fb54a; color: white; border-bottom-left-radius: 6px; padding-right: 56px; }
+.message.user .bubble { background: #e9edf0; color: #333; padding-right: 40px }
+
+
+
+/* bubble actions: compact and closer to the bubble */
+.bubble-actions{
+  position: absolute;
+  right: 12px;
+  bottom: -16px; /* closer under the bubble */
+  display:flex;
+  gap:1px; /* 1px gap between icons */
+  align-items:center;
+  background: #145c2b; /* dark green rectangle */
+  padding: 2px 4px;
+  border-radius: 4px;
+  box-shadow: 0 4px 10px rgba(2,6,23,0.08);
+}
+.bubble-actions .action{
+  width:20px;
+  height:20px;
+  background: transparent; /* icons sit on dark rect */
+  border-radius:3px;
+  padding:0 3px;
+  border: none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+.bubble-actions .action img{ width:10px; height:10px; display:block; filter: brightness(0) invert(1) }
+
+/* for user messages place the rectangle on the left under the bubble */
+.message.user .bubble-actions { right: auto; left: 12px; bottom: -16px }
+
+
+/* make meta align with time on the right */
+.meta { margin-top:6px; font-size: 12px; color:#64748b; display:flex; gap:8px; align-items:center; justify-content:flex-end }
+.meta .time { order: 1 }
+.meta .check { order: 2 }
+
+
+/* adjust avatar overlap */
+.avatar-wrap { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#6fb54a; padding:4px; margin-top: 0; margin-left: 0; position:relative; z-index:2; }
+.avatar-wrap img { width:26px; height:26px; display:block; filter: none }
+
+.meta { margin-top:6px; font-size: 12px; color:#64748b; display:flex; gap:8px; align-items:center }
+.check { color: #10b981; font-weight:700 }
+.time { opacity:0.9 }
+
+.chat-input { display:flex; gap:8px; padding: 10px; background: transparent; align-items:center; border-top: 1px solid #f1f5f9 }
+.chat-input input { flex:1; padding: 10px; border-radius: 12px; border: none; background: #e9edf0; font-size: 14px }
+.send-btn { width:40px; height:40px; background:#fff; border-radius:50%; border:none; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow: 0 4px 8px rgba(2,6,23,0.06) }
+.send-btn img { width:18px; height:18px }
+
+.chat-minimized { position: fixed; right: 20px; bottom: 20px; background:#6fb54a; border-radius:50%; width:56px; height:56px; display:flex; align-items:center; justify-content:center; box-shadow: 0 8px 22px rgba(2,6,23,0.12); cursor:pointer }
+.chat-minimized img { width:24px; filter:none }
+.mini-logo { width:40px; height:40px; border-radius:50%; background:#6fb54a; display:flex; align-items:center; justify-content:center; }
