@@ -1,9 +1,0 @@
-/* Simple base styles */
-html, body, #root {
-  height: 100%;
-  margin: 0;
-}
-body {
-  background: #f8fafc;
-  color: #0f172a;
-}

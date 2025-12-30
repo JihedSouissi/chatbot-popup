@@ -4,9 +4,39 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>chatbot-popup</title>
+    <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Chat popup -->
+    <div class="chat-popup" role="dialog" aria-label="Chat popup">
+      <div class="chat-header">
+        <div class="left">
+          <img class="logo" src="public/images/image (6).png" alt="ai logo" />
+          <div class="title-area">
+            <div class="title">AI Assistant</div>
+            <div class="status"><span class="dot"></span>Online</div>
+          </div>
+        </div>
+        <button class="min-btn" aria-label="minimize">−</button>
+      </div>
+
+      <div class="chat-body"></div>
+
+      <div class="chat-input">
+        <input placeholder="Type your message here..." aria-label="message input">
+        <button class="send-btn" aria-label="send">
+          <img src="public/images/send.png" alt="send" />
+        </button>
+      </div>
+    </div>
+
+    <div class="chat-minimized" style="display:none" aria-hidden="true">
+      <div class="mini-logo">
+        <img src="public/images/communication (1).png" alt="bot" />
+      </div>
+    </div>
+
+    <script src="popup.js" defer></script>
   </body>
 </html>

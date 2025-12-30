@@ -1,4 +1,4 @@
-/* Chat popup styles */
+/* Chat popup styles (ported from ChatPopup.css) */
 .chat-popup {
   position: fixed;
   right: 20px;
@@ -65,7 +65,6 @@
 .message.user .bubble { background: #e9edf0; color: #333; padding-right: 40px }
 
 
-
 /* bubble actions: compact and closer to the bubble */
 .bubble-actions{
   position: absolute;
@@ -119,3 +118,8 @@
 .chat-minimized { position: fixed; right: 20px; bottom: 20px; background:#6fb54a; border-radius:50%; width:56px; height:56px; display:flex; align-items:center; justify-content:center; box-shadow: 0 8px 22px rgba(2,6,23,0.12); cursor:pointer }
 .chat-minimized img { width:24px; filter:none }
 .mini-logo { width:40px; height:40px; border-radius:50%; background:#6fb54a; display:flex; align-items:center; justify-content:center; }
+
+/* small responsive tweaks */
+@media (max-width: 420px) {
+  .chat-popup { right: 12px; left: 12px; width: auto; }
+}
