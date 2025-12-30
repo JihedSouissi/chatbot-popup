@@ -14,18 +14,28 @@ const mime = {
 
 const port = process.env.PORT || 3000;
 http.createServer((req, res) => {
-  let reqPath = req.url.split('?')[0];
+  // decode URL-encoded paths (e.g. spaces -> %20)
+  let reqPath = decodeURIComponent(req.url.split('?')[0]);
   if (reqPath === '/') reqPath = '/index.html';
 
-  // map /public/... to /public/... so images keep their path
+  // support requests for /images/... by mapping to /public/images/
+  if (reqPath.startsWith('/images/')) reqPath = '/public' + reqPath;
+
   const filePath = path.join(__dirname, reqPath);
-  fs.readFile(filePath, (err, data) => {
+  const safePath = path.normalize(filePath);
+  if (!safePath.startsWith(__dirname)) {
+    res.statusCode = 403;
+    res.end('Forbidden');
+    return;
+  }
+
+  fs.readFile(safePath, (err, data) => {
     if (err) {
       res.statusCode = 404;
       res.end('Not found');
       return;
     }
-    const ext = path.extname(filePath);
+    const ext = path.extname(safePath);
     res.setHeader('Content-Type', mime[ext] || 'application/octet-stream');
     res.end(data);
   });

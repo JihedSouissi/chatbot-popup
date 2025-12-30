@@ -33,7 +33,7 @@
         const avatarWrap = document.createElement('div');
         avatarWrap.className = 'avatar-wrap';
         const img = document.createElement('img');
-        img.src = 'public/images/image (6).png';
+        img.src = '/images/image (6).png';
         img.alt = 'bot';
         avatarWrap.appendChild(img);
         msg.appendChild(avatarWrap);
@@ -54,7 +54,7 @@
         btn1.className = 'action';
         btn1.title = 'reply';
         const b1img = document.createElement('img');
-        b1img.src = 'public/images/reply.png';
+        b1img.src = '/images/reply.png';
         b1img.alt = 'reply';
         btn1.appendChild(b1img);
 
@@ -62,7 +62,7 @@
         btn2.className = 'action';
         btn2.title = 'like';
         const b2img = document.createElement('img');
-        b2img.src = 'public/images/social.png';
+        b2img.src = '/images/social.png';
         b2img.alt = 'like';
         btn2.appendChild(b2img);
 
@@ -70,7 +70,7 @@
         btn3.className = 'action';
         btn3.title = 'dislike';
         const b3img = document.createElement('img');
-        b3img.src = 'public/images/social (1).png';
+        b3img.src = '/images/social (1).png';
         b3img.alt = 'dislike';
         btn3.appendChild(b3img);
 
